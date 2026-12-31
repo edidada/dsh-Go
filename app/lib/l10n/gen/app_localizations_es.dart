@@ -43531,6 +43531,19 @@ class L10nEs extends L10n {
       'El dictado sin conexión no está disponible. Revisa el modelo de reconocimiento en la sección de subtítulos en tiempo real de los ajustes de voz.';
 
   @override
+  String get voiceDictationMode => 'Entrada de voz';
+
+  @override
+  String get voiceDictationModeHint =>
+      'En tiempo real convierte en texto mientras hablas con el modelo de abajo. Tras grabar envía el audio al reconocedor elegido arriba cuando terminas.';
+
+  @override
+  String get voiceDictationRealtime => 'En tiempo real';
+
+  @override
+  String get voiceDictationAfterRecording => 'Tras grabar';
+
+  @override
   String get voiceScribeReadFailed => 'No se pudo leer la configuración de voz. Inténtalo de nuevo.';
 
   @override

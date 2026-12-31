@@ -40859,6 +40859,18 @@ class L10nJa extends L10n {
   String get voiceOfflineUnavailable => 'オフライン音声入力を利用できません。音声設定のリアルタイム字幕でストリーミング認識モデルを確認してください。';
 
   @override
+  String get voiceDictationMode => '音声入力方式';
+
+  @override
+  String get voiceDictationModeHint => 'リアルタイム変換は下のストリーミング認識モデルで話しながら文字にします。録音後変換は録音を止めてから上で選択した認識方式に音声を渡します。';
+
+  @override
+  String get voiceDictationRealtime => 'リアルタイム変換';
+
+  @override
+  String get voiceDictationAfterRecording => '録音後変換';
+
+  @override
   String get voiceScribeReadFailed => '音声設定を読み込めませんでした。もう一度お試しください。';
 
   @override

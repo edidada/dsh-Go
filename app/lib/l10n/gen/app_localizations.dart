@@ -74257,6 +74257,30 @@ abstract class L10n {
   /// **'离线听写不可用。请在语音设置的实时字幕里检查流式识别模型。'**
   String get voiceOfflineUnavailable;
 
+  /// No description provided for @voiceDictationMode.
+  ///
+  /// In zh, this message translates to:
+  /// **'语音输入方式'**
+  String get voiceDictationMode;
+
+  /// No description provided for @voiceDictationModeHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'实时转写：边说边出文字，用下方的流式识别模型；录完再转：说完后把录音交给上方所选的识别方式。'**
+  String get voiceDictationModeHint;
+
+  /// No description provided for @voiceDictationRealtime.
+  ///
+  /// In zh, this message translates to:
+  /// **'实时转写'**
+  String get voiceDictationRealtime;
+
+  /// No description provided for @voiceDictationAfterRecording.
+  ///
+  /// In zh, this message translates to:
+  /// **'录完再转'**
+  String get voiceDictationAfterRecording;
+
   /// No description provided for @voiceScribeReadFailed.
   ///
   /// In zh, this message translates to:

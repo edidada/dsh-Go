@@ -44802,6 +44802,19 @@ class L10nRu extends L10n {
       'Офлайн-диктовка недоступна. Проверьте модель потокового распознавания в разделе субтитров в настройках голоса.';
 
   @override
+  String get voiceDictationMode => 'Способ ввода голоса';
+
+  @override
+  String get voiceDictationModeHint =>
+      'Потоково — текст появляется во время речи с моделью ниже. После записи — запись отправляется выбранному выше распознавателю, когда вы остановились.';
+
+  @override
+  String get voiceDictationRealtime => 'Потоково';
+
+  @override
+  String get voiceDictationAfterRecording => 'После записи';
+
+  @override
   String get voiceScribeReadFailed => 'Не удалось загрузить настройки голоса. Повторите попытку.';
 
   @override

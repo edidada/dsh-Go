@@ -40687,6 +40687,18 @@ class L10nZh extends L10n {
   String get voiceOfflineUnavailable => '离线听写不可用。请在语音设置的实时字幕里检查流式识别模型。';
 
   @override
+  String get voiceDictationMode => '语音输入方式';
+
+  @override
+  String get voiceDictationModeHint => '实时转写：边说边出文字，用下方的流式识别模型；录完再转：说完后把录音交给上方所选的识别方式。';
+
+  @override
+  String get voiceDictationRealtime => '实时转写';
+
+  @override
+  String get voiceDictationAfterRecording => '录完再转';
+
+  @override
   String get voiceScribeReadFailed => '没能读取语音设置，请重试。';
 
   @override

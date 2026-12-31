@@ -42800,6 +42800,19 @@ class L10nEn extends L10n {
       'Offline dictation is unavailable. Check the streaming model under Live captions in voice settings.';
 
   @override
+  String get voiceDictationMode => 'Voice input';
+
+  @override
+  String get voiceDictationModeHint =>
+      'Realtime turns speech into words as you speak with the streaming model below. After recording sends the clip to the recognizer selected above once you stop.';
+
+  @override
+  String get voiceDictationRealtime => 'Realtime';
+
+  @override
+  String get voiceDictationAfterRecording => 'After recording';
+
+  @override
   String get voiceScribeReadFailed => 'Could not read voice settings. Retry.';
 
   @override
