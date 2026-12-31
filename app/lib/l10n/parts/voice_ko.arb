@@ -94,5 +94,9 @@
   "voiceMicCheckSignal": "오디오 신호가 감지되었습니다",
   "voiceOfflineDictation": "입력창에서 오프라인 받아쓰기",
   "voiceOfflineDictationHint": "아래 스트리밍 인식 모델을 사용합니다. 녹음은 기기에서만 처리하고 텍스트는 초안에 입력합니다. 통화에는 선택한 인식 서비스를 사용합니다.",
-  "voiceOfflineUnavailable": "오프라인 받아쓰기를 사용할 수 없습니다. 음성 설정의 실시간 자막에서 스트리밍 인식 모델을 확인하세요."
+  "voiceOfflineUnavailable": "오프라인 받아쓰기를 사용할 수 없습니다. 음성 설정의 실시간 자막에서 스트리밍 인식 모델을 확인하세요.",
+  "voiceDictationMode": "음성 입력 방식",
+  "voiceDictationModeHint": "실시간 변환은 아래 스트리밍 인식 모델로 말하는 동안 글자로 바꿉니다. 녹음 후 변환은 녹음을 마친 뒤 위에서 선택한 인식 방식으로 음성을 보냅니다.",
+  "voiceDictationRealtime": "실시간 변환",
+  "voiceDictationAfterRecording": "녹음 후 변환"
 }

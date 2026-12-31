@@ -101,5 +101,9 @@
   "voiceMicCheckSignal": "Audio signal detected",
   "voiceOfflineDictation": "Offline dictation in the message box",
   "voiceOfflineDictationHint": "Uses the streaming model below. Audio stays on this device and text goes into a draft for review. Calls still use your selected service.",
-  "voiceOfflineUnavailable": "Offline dictation is unavailable. Check the streaming model under Live captions in voice settings."
+  "voiceOfflineUnavailable": "Offline dictation is unavailable. Check the streaming model under Live captions in voice settings.",
+  "voiceDictationMode": "Voice input",
+  "voiceDictationModeHint": "Realtime turns speech into words as you speak with the streaming model below. After recording sends the clip to the recognizer selected above once you stop.",
+  "voiceDictationRealtime": "Realtime",
+  "voiceDictationAfterRecording": "After recording"
 }

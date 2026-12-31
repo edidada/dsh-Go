@@ -167,5 +167,9 @@
   "voiceMicCheckSignal": "检测到音频信号",
   "voiceOfflineDictation": "输入框离线听写",
   "voiceOfflineDictationHint": "使用下方的流式识别模型，录音留在手机上。文字只填入草稿，通话仍用所选识别方式。",
-  "voiceOfflineUnavailable": "离线听写不可用。请在语音设置的实时字幕里检查流式识别模型。"
+  "voiceOfflineUnavailable": "离线听写不可用。请在语音设置的实时字幕里检查流式识别模型。",
+  "voiceDictationMode": "语音输入方式",
+  "voiceDictationModeHint": "实时转写：边说边出文字，用下方的流式识别模型；录完再转：说完后把录音交给上方所选的识别方式。",
+  "voiceDictationRealtime": "实时转写",
+  "voiceDictationAfterRecording": "录完再转"
 }

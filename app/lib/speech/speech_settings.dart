@@ -129,6 +129,12 @@ final cloudAsrProvider = NotifierProvider<CloudAsrController, CloudAsrSettings>(
 /// or her (伙伴小屋's character, speaking with the call's voice).
 enum CallBackdrop { sea, image, companion }
 
+/// How the composer's microphone turns speech into text: record a clip and send
+/// it to the selected recognizer once the person stops ([afterRecording]), or
+/// turn it into words while they speak with the streaming model ([realtime]).
+/// [CallSettings.offlineDictation] also selects the streaming path.
+enum DictationMode { afterRecording, realtime }
+
 /// The light in the middle of a call: the glass orb (the default), or
 /// Libraries.dev's voice ring (a glassy ribbon in the theme's colours) or its single grey line.
 enum CallVisual { ring, mono, glass }
@@ -137,6 +143,7 @@ class CallSettings {
   const CallSettings({
     this.showInput = true,
     this.offlineDictation = false,
+    this.dictationMode = DictationMode.afterRecording,
     this.showCall = true,
     this.bargeIn = true,
     this.spoken = true,
@@ -157,6 +164,9 @@ class CallSettings {
 
   /// Android composer only. Calls keep the separately selected recognizer.
   final bool offlineDictation;
+
+  /// Android composer only: transcribe while speaking, or after the clip ends.
+  final DictationMode dictationMode;
 
   /// Speaking over her stops her (else what is said while she talks is ignored).
   final bool bargeIn;
@@ -193,6 +203,7 @@ class CallSettings {
   CallSettings copyWith({
     bool? showInput,
     bool? offlineDictation,
+    DictationMode? dictationMode,
     bool? showCall,
     bool? bargeIn,
     bool? spoken,
@@ -208,6 +219,7 @@ class CallSettings {
   }) => CallSettings(
     showInput: showInput ?? this.showInput,
     offlineDictation: offlineDictation ?? this.offlineDictation,
+    dictationMode: dictationMode ?? this.dictationMode,
     showCall: showCall ?? this.showCall,
     bargeIn: bargeIn ?? this.bargeIn,
     spoken: spoken ?? this.spoken,
@@ -242,6 +254,8 @@ class CallSettingsController extends Notifier<CallSettings> {
       state = CallSettings(
         showInput: json['showInput'] != false,
         offlineDictation: json['offlineDictation'] == true,
+        dictationMode:
+            DictationMode.values.asNameMap()[json['dictationMode']] ?? DictationMode.afterRecording,
         showCall: json['showCall'] != false,
         bargeIn: json['bargeIn'] != false,
         spoken: json['spoken'] != false,
@@ -291,6 +305,7 @@ class CallSettingsController extends Notifier<CallSettings> {
       jsonEncode({
         'showInput': next.showInput,
         'offlineDictation': next.offlineDictation,
+        'dictationMode': next.dictationMode.name,
         'showCall': next.showCall,
         'bargeIn': next.bargeIn,
         'spoken': next.spoken,

@@ -18,6 +18,7 @@ import '../../state/voice_model_state.dart';
 import '../../state/voice_settings.dart';
 import '../../state/voice_state.dart';
 import '../common/app_dialog.dart';
+import '../common/segmented_pill.dart';
 import '../companion/companion_voice_page.dart';
 import '../providers/provider_widgets.dart';
 import '../speech/call/call_backdrop.dart';
@@ -197,6 +198,18 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
                 subtitle: l10n.voiceOfflineDictationHint,
                 value: call.offlineDictation,
                 onChanged: (on) => unawaited(calls.edit((saved) => saved.copyWith(offlineDictation: on))),
+              ),
+            if (call.showInput && os == 'android')
+              SettingsSegmentTile<DictationMode>(
+                key: const ValueKey('speech-dictation-mode'),
+                title: l10n.voiceDictationMode,
+                subtitle: l10n.voiceDictationModeHint,
+                segments: [
+                  PillSegment(DictationMode.realtime, l10n.voiceDictationRealtime),
+                  PillSegment(DictationMode.afterRecording, l10n.voiceDictationAfterRecording),
+                ],
+                selected: call.dictationMode,
+                onChanged: (mode) => unawaited(calls.edit((saved) => saved.copyWith(dictationMode: mode))),
               ),
             if (call.showInput && (os != 'android' || !call.offlineDictation))
               SettingsSwitchTile(

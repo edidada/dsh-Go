@@ -94,5 +94,9 @@
   "voiceMicCheckSignal": "音声信号を検出しました",
   "voiceOfflineDictation": "入力欄でオフライン音声入力",
   "voiceOfflineDictationHint": "下のストリーミング認識モデルを使います。録音は端末内で処理し、文字は下書きに入れます。通話には選択した認識サービスを使います。",
-  "voiceOfflineUnavailable": "オフライン音声入力を利用できません。音声設定のリアルタイム字幕でストリーミング認識モデルを確認してください。"
+  "voiceOfflineUnavailable": "オフライン音声入力を利用できません。音声設定のリアルタイム字幕でストリーミング認識モデルを確認してください。",
+  "voiceDictationMode": "音声入力方式",
+  "voiceDictationModeHint": "リアルタイム変換は下のストリーミング認識モデルで話しながら文字にします。録音後変換は録音を止めてから上で選択した認識方式に音声を渡します。",
+  "voiceDictationRealtime": "リアルタイム変換",
+  "voiceDictationAfterRecording": "録音後変換"
 }

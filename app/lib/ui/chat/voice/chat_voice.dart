@@ -30,11 +30,18 @@ import 'voice_controller.dart';
 /// use: [mounted] is the page's own.
 VoiceInputController chatVoiceInput(WidgetRef ref, TextEditingController input, bool Function() mounted) {
   final android = ref.read(operatingSystemProvider) == 'android';
+  // Either switch selects the streaming path: the offline dictation switch, or
+  // the voice input style's 实时转写.
+  bool streaming() {
+    if (!android || !mounted()) return false;
+    final settings = ref.read(callSettingsProvider);
+    return settings.offlineDictation || settings.dictationMode == DictationMode.realtime;
+  }
   final voice = VoiceInputController(
     input: input,
     bridge: ref.read(voiceBridgeProvider),
     allowRemote: ref.read(voiceSettingsProvider.notifier).allowsRemote,
-    offlineDictation: () => android && mounted() && ref.read(callSettingsProvider).offlineDictation,
+    offlineDictation: streaming,
     mode: () async {
       if (android) await ref.read(callSettingsProvider.notifier).ready();
       if (!mounted()) return VoiceMode.system;
@@ -71,7 +78,7 @@ VoiceInputController chatVoiceInput(WidgetRef ref, TextEditingController input, 
     }
   });
   if (android) {
-    ref.listenManual(callSettingsProvider.select((s) => s.offlineDictation), (_, _) {
+    ref.listenManual(callSettingsProvider.select((s) => (s.offlineDictation, s.dictationMode)), (_, _) {
       if (mounted()) unawaited(voice.refreshAfterModelChange());
     });
   }
