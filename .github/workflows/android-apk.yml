@@ -182,7 +182,11 @@ jobs:
           mkdir -p "$HOME/.android"
           install -m 600 tooling/ci/debug.keystore "$HOME/.android/debug.keystore"
       - name: Build the side APK
-        run: bash tooling/build-apk.sh --release --side --no-companion --no-star -f arm64
+        run: |
+          # The image preinstalls another NDK and points ANDROID_NDK_HOME at it;
+          # tawcroot's build prefers that variable over the SDK's ndk/ directory.
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
+          bash tooling/build-apk.sh --release --side --no-companion --no-star -f arm64
       - name: Collect the APK
         id: assets
         run: |
