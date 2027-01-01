@@ -170,9 +170,12 @@ jobs:
           printf 'sdk.dir=%s\nflutter.sdk=%s\n' "$ANDROID_HOME" "$FLUTTER_ROOT" > android/local.properties
       - name: Install the pinned NDK for tawcroot
         run: |
-          set -euo pipefail
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;28.2.13676358" > /dev/null
+          set -eu
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          # `yes` dies of SIGPIPE once sdkmanager reads enough answers; without
+          # pipefail only sdkmanager's own status decides the pipeline.
+          yes | "$sdkmanager" --licenses > /dev/null || true
+          yes | "$sdkmanager" "ndk;28.2.13676358" > /dev/null || true
           test -f "$ANDROID_HOME/ndk/28.2.13676358/source.properties"
       - name: Use the fixed debug key
         run: |
