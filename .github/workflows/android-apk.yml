@@ -196,7 +196,7 @@ jobs:
           cp "$out/app-arm64-release.apk" "$apk"
           (cd "$out" && sha256sum "$(basename "$apk")" > "dsh-go-side-arm64.sha256")
           cat "$out/dsh-go-side-arm64.sha256"
-          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)/aapt2" dump badging "$apk" | sed -n '/^package:/p'
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)/aapt2" dump badging "$apk" | sed -n '/^package:/p;/^application-label/p'
           {
             echo "apk=$apk"
             echo "sha=$out/dsh-go-side-arm64.sha256"

@@ -31,7 +31,7 @@
 ## 3. 端上流式识别后端（Android Sherpa-ONNX）
 
 - **输入框离线听写**默认关闭。开启后，`VoiceInputController` 在开麦前启动已安装模型和 PCM 旁路。每次端点结束保留一段识别结果，停止时等待已排队的音频和最后一段识别完成，合并后只回填当前草稿。取消会还原原稿，模型缺失或停用会提示检查设置。录音不进入系统识别、主机或云端接口。语音通话沿用原有识别方式。
-- **语音输入方式**（`CallSettings.dictationMode`，Android 输入框设置项）：`realtime` 实时转写边说边出字，复用上面的端上流式路径；`afterRecording` 录完再转，停止后把录音交给上方所选的识别方式。与输入框离线听写开关相互独立，任一选择流式即生效。
+- **语音输入方式**（`CallSettings.dictationMode`，Android 输入框设置项）：`realtime` 实时转写边说边出字，复用上面的端上流式路径；`afterRecording` 录完再转，停止后把录音交给上方所选的识别方式（默认 `realtime`，停止即定稿）。与输入框离线听写开关相互独立，任一选择流式即生效。
 - **Provider 契约**：
   - `streamingAsrModelProvider`：管理 `download/cancel/delete/refresh`；删除模型前必须先停 PCM 旁路与识别器并等下载写盘结束。
   - `streamingAsrManifestProvider`：支持换下载源，但强校验固定 SHA-256。

@@ -143,7 +143,7 @@ class CallSettings {
   const CallSettings({
     this.showInput = true,
     this.offlineDictation = false,
-    this.dictationMode = DictationMode.afterRecording,
+    this.dictationMode = DictationMode.realtime,
     this.showCall = true,
     this.bargeIn = true,
     this.spoken = true,
@@ -255,7 +255,7 @@ class CallSettingsController extends Notifier<CallSettings> {
         showInput: json['showInput'] != false,
         offlineDictation: json['offlineDictation'] == true,
         dictationMode:
-            DictationMode.values.asNameMap()[json['dictationMode']] ?? DictationMode.afterRecording,
+            DictationMode.values.asNameMap()[json['dictationMode']] ?? DictationMode.realtime,
         showCall: json['showCall'] != false,
         bargeIn: json['bargeIn'] != false,
         spoken: json['spoken'] != false,

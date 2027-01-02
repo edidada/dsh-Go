@@ -153,20 +153,20 @@ void main() {
     testWidgets('voice input style picks realtime or after recording, independently of offline dictation', (tester) async {
       await page(tester, 'android', height: 4000);
       final container = ProviderScope.containerOf(tester.element(find.byType(VoiceSettingsPage)));
-      expect(container.read(callSettingsProvider).dictationMode, DictationMode.afterRecording);
-      expect(find.byKey(const ValueKey('speech-dictation-mode')), findsOneWidget);
-      await tester.ensureVisible(find.text(zh.voiceDictationRealtime));
-      await tester.tap(find.text(zh.voiceDictationRealtime));
-      await tester.pumpAndSettle();
       expect(container.read(callSettingsProvider).dictationMode, DictationMode.realtime);
-      expect(container.read(callSettingsProvider).offlineDictation, isFalse);
-      container.invalidate(callSettingsProvider);
-      await tester.pumpAndSettle();
-      expect((await container.read(callSettingsProvider.notifier).ready()).dictationMode, DictationMode.realtime);
+      expect(find.byKey(const ValueKey('speech-dictation-mode')), findsOneWidget);
       await tester.ensureVisible(find.text(zh.voiceDictationAfterRecording));
       await tester.tap(find.text(zh.voiceDictationAfterRecording));
       await tester.pumpAndSettle();
       expect(container.read(callSettingsProvider).dictationMode, DictationMode.afterRecording);
+      expect(container.read(callSettingsProvider).offlineDictation, isFalse);
+      container.invalidate(callSettingsProvider);
+      await tester.pumpAndSettle();
+      expect((await container.read(callSettingsProvider.notifier).ready()).dictationMode, DictationMode.afterRecording);
+      await tester.ensureVisible(find.text(zh.voiceDictationRealtime));
+      await tester.tap(find.text(zh.voiceDictationRealtime));
+      await tester.pumpAndSettle();
+      expect(container.read(callSettingsProvider).dictationMode, DictationMode.realtime);
     });
 
     testWidgets('voice input style is Android-only', (tester) async {
